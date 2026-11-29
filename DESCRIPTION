@@ -37,7 +37,7 @@ Imports:
     patchwork,
     prolfqua (>= 1.9.5),
     prolfquapp (>= 2.11.2),
-    protsea,
+    protseaR,
     purrr,
     R6,
     rlang,
@@ -69,6 +69,6 @@ Remotes:
     github::fgcz/fgczQuartoTemplate,
     github::fgcz/prolfqua,
     github::prolfqua/prolfquapp,
-    github::prolfqua/protsea,
+    github::prolfqua/protseaR,
     github::wolski/anndataR
 Config/roxygen2/version: 8.1.1

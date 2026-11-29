@@ -31,7 +31,7 @@ required_packages <- c(
   "jsonlite",
   "knitr",
   "prophosqua",
-  "protsea"
+  "protseaR"
 )
 missing_packages <- required_packages[
   !vapply(required_packages, requireNamespace, quietly = TRUE, FUN.VALUE = logical(1))
@@ -150,7 +150,7 @@ read_method_data <- function(analysis, method) {
   document <- ptm_results$get_enrichment_document(method, analysis)
   payload <- jsonlite::fromJSON(document, simplifyVector = FALSE)
   category <- category_names[[method]]
-  decoded <- protsea::decode_gsea_json(document)
+  decoded <- protseaR::decode_gsea_json(document)
   native <- lapply(decoded, function(contrast) contrast[[category]])
   list(
     analysis = analysis,

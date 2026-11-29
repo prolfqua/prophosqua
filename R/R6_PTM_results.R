@@ -64,7 +64,7 @@ PTM_results <- R6::R6Class(
       if (!method %in% .ptm_json_enrichment_methods || !key %in% names(private$files)) {
         stop("Enrichment document is not enabled: ", key)
       }
-      protsea::read_gsea_json_text(private$files[[key]])
+      protseaR::read_gsea_json_text(private$files[[key]])
     },
     #' @description Return standard statistics and abundance tables.
     #' @param estimates `"observed"` keeps the DPA, DPU and CF rows whose site

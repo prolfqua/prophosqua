@@ -14,8 +14,8 @@
   MEA = "result_mea.json.gz"
 )
 
-# Each completed result: its protsea category, the field holding its gseaResult
-# objects, the method protsea records, and the tables derived from them.
+# Each completed result: its protseaR category, the field holding its gseaResult
+# objects, the method protseaR records, and the tables derived from them.
 .PTM_RESULTS <- list(
   PTMSEA = list(category = "PTM-SEA", objects = "results", method = "fgsea", build = function(x) .ptmsea_result(x)),
   KinaseGSEA = list(
@@ -57,13 +57,13 @@
 
 .write_ptm_result <- function(stage, path) {
   spec <- .PTM_RESULTS[[class(stage)[1L]]]
-  gsea <- protsea::gsea_result_data(stage$get_results()[[spec$objects]], spec$category, spec$method)
-  .ptm_write_atomic(path, function(temporary) protsea::write_gsea_result_json(gsea, temporary))
+  gsea <- protseaR::gsea_result_data(stage$get_results()[[spec$objects]], spec$category, spec$method)
+  .ptm_write_atomic(path, function(temporary) protseaR::write_gsea_result_json(gsea, temporary))
 }
 
 .read_ptm_result <- function(path, method) {
   spec <- .PTM_RESULTS[[method]]
-  decoded <- protsea::decode_gsea_json(protsea::read_gsea_json_text(path))
+  decoded <- protseaR::decode_gsea_json(protseaR::read_gsea_json_text(path))
   spec$build(lapply(decoded, function(contrast) contrast[[spec$category]]))
 }
 

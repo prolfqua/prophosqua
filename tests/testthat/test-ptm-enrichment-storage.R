@@ -20,7 +20,7 @@ test_that("assembly reads the enrichment files laid out beside the final MuData"
   restored <- read_ptm_h5mu(output, PTM_results)
   expect_identical(names(restored$get_enrichments()), names(fixture$final$get_enrichments()))
   for (key in c("PTMSEA__DPA", "KinaseGSEA__DPU", "MEA__CF")) {
-    payload <- jsonlite::fromJSON(protsea::read_gsea_json_text(fixture$files[[key]]), simplifyVector = FALSE)
+    payload <- jsonlite::fromJSON(protseaR::read_gsea_json_text(fixture$files[[key]]), simplifyVector = FALSE)
     expect_named(payload, c("data", "rank_lists"))
   }
   elsewhere <- file.path(tempfile(), "PTM_results.h5mu")

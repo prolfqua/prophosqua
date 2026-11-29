@@ -16,7 +16,7 @@ test_that("the nine enrichments are protsea files beside the MuData, which only 
   expect_identical(names(result$get_enrichments()), enrichment_keys)
   expect_identical(
     result$get_enrichment_document("PTMSEA", "dpa"),
-    protsea::read_gsea_json_text(fixture$files[["PTMSEA__DPA"]])
+    protseaR::read_gsea_json_text(fixture$files[["PTMSEA__DPA"]])
   )
   expect_error(result$get_enrichment_document("STRING", "DPA"), "not enabled")
   expect_error(result$get_enrichment_document("PTMSEA", "unknown"), "not enabled")

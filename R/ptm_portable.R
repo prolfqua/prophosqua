@@ -1,7 +1,7 @@
 # Portable values for the MuData metadata and the kinase-library handoffs,
 # never serialized R objects. The explicit type and ordered names preserve
 # empty tables, named ranks, factors, and matrix dimensions across R and Python.
-# Enrichment results are not among them: protsea serializes those.
+# Enrichment results are not among them: protseaR serializes those.
 .pack_ptm_value <- function(value) {
   if (is.null(value)) {
     return(list(type = "null"))

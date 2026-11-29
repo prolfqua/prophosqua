@@ -30,7 +30,7 @@ test_that("enrichment vignette fixture keeps nine protsea documents beside its M
     for (analysis in c("DPA", "DPU", "CF")) {
       document <- result$get_enrichment_document(method, analysis)
       payload <- jsonlite::fromJSON(document, simplifyVector = FALSE)
-      decoded <- protsea::decode_gsea_json(document)
+      decoded <- protseaR::decode_gsea_json(document)
 
       expect_named(decoded, names(payload$data))
       expect_length(decoded, 2L)
