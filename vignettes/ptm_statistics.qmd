@@ -751,10 +751,7 @@ safe_plot(
 #| fig-width: 6
 #| fig-height: 5
 safe_plot(
-  prolfqua::AggregateLimpa$new(
-    cf_reported$ptm_data,
-    impute_only = TRUE
-  )$aggregate()$get_Plotter()$pca(),
+  cf_reported$ptm_data$get_Aggregator("limpa", impute_only = TRUE)$aggregate()$get_Plotter()$pca(),
   "CorrectFirst PCA unavailable."
 )
 ```

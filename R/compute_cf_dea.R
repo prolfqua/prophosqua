@@ -248,7 +248,14 @@ compute_cf_dea <- function(phospho_dea_dir, protein_dea_dir, remove_contaminants
   # has an ordinary ratio. The lower quartile puts it about where the default
   # LOD sits in the site intensities.
   lod <- prolfqua::MissingHelpers$new(ptm_data$data_long(), ptm_data$get_config(), prob = 0.25)$get_lod()
-  facade <- prolfqua::ContrastsLMImputeFacade$new(ptm_data, modelstr, contrasts, lod = lod, weights = NULL)
+  facade <- prolfqua::build_contrast_analysis(
+    ptm_data,
+    modelstr,
+    contrasts,
+    method = "lm_impute",
+    lod = lod,
+    weights = NULL
+  )
   ctr_df <- facade$get_contrasts()
   # DPA, DPU and CF are read interchangeably downstream, so all three name the
   # effect size, its adjusted p-value and its statistic the same way.
