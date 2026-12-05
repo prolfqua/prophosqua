@@ -1,6 +1,6 @@
 # prophosqua 0.3.0
 
-- Requires prolfqua >= 1.99.0: the CorrectFirst fit uses `build_contrast_analysis(method = "lm_impute")` and the CorrectFirst PCA in the PTM statistics report uses `get_Aggregator("limpa")`, as prolfqua no longer exports the classes.
+- Requires prolfqua >= 1.10.0: the CorrectFirst fit uses `build_contrast_analysis(method = "lm_impute")` and the CorrectFirst PCA in the PTM statistics report uses `get_Aggregator("limpa")`, as prolfqua no longer exports the classes.
 - Withdrawn: back to `ident_q_value`, matching prolfqua main; the example PTM results are again those built with it.
 - The shared GSEA codec is now the R package protseaR (`prolfqua/protseaR`), renamed from protsea, whose name passes to the Python package for the same format. Documents and their files are unchanged.
 - Copies its run scripts and splits the site keys with prolfquapp's `script_copy_helper_vec()` and `separate_hierarchy()`, which moved there from prolfqua 1.9.5; requires prolfquapp >= 2.11.2.

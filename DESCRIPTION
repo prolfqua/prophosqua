@@ -35,7 +35,7 @@ Imports:
     jsonlite,
     optparse,
     patchwork,
-    prolfqua (>= 1.99.0),
+    prolfqua (>= 1.10.0),
     prolfquapp (>= 2.11.2),
     protseaR,
     purrr,
