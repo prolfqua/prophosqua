@@ -737,7 +737,7 @@ The two plots assess the protein-corrected sample-level values entering the Corr
 #| fig-width: 6
 #| fig-height: 5
 safe_plot(
-  cf_reported$ptm_data$get_Plotter()$intensity_distribution_density(),
+  cf_reported$ptm_data$get_plotter()$intensity_distribution_density(),
   "CorrectFirst density plot unavailable."
 )
 ```
@@ -751,7 +751,7 @@ safe_plot(
 #| fig-width: 6
 #| fig-height: 5
 safe_plot(
-  cf_reported$ptm_data$get_Aggregator("limpa", impute_only = TRUE)$aggregate()$get_Plotter()$pca(),
+  cf_reported$ptm_data$get_aggregator("limpa", impute_only = TRUE)$aggregate()$get_plotter()$pca(),
   "CorrectFirst PCA unavailable."
 )
 ```

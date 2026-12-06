@@ -211,7 +211,7 @@ compute_cf_dea <- function(phospho_dea_dir, protein_dea_dir, remove_contaminants
   # A site and its protein can each be measured, yet never in the same sample;
   # such a site has no corrected value, and imputation would invent one.
   ptm_data$set_data(
-    dplyr::filter(ptm_data$data_long(), any(!is.na(.data$ptm_usage)), .by = dplyr::all_of(ptm_data$subject_id()))
+    dplyr::filter(ptm_data$data_long(), any(!is.na(.data$ptm_usage)), .by = dplyr::all_of(ptm_data$feature_id()))
   )
   ptm_data$get_config()$set_response("ptm_usage")
   c(
@@ -247,7 +247,7 @@ compute_cf_dea <- function(phospho_dea_dir, protein_dea_dir, remove_contaminants
   # the corrected-value distribution, because a faint site on a faint protein
   # has an ordinary ratio. The lower quartile puts it about where the default
   # LOD sits in the site intensities.
-  lod <- prolfqua::MissingHelpers$new(ptm_data$data_long(), ptm_data$get_config(), prob = 0.25)$get_lod()
+  lod <- prolfqua::MissingHelpers$new(ptm_data, prob = 0.25)$get_lod()
   facade <- prolfqua::build_contrast_analysis(
     ptm_data,
     modelstr,
@@ -261,7 +261,7 @@ compute_cf_dea <- function(phospho_dea_dir, protein_dea_dir, remove_contaminants
   # effect size, its adjusted p-value and its statistic the same way.
   results <- ctr_df |>
     dplyr::left_join(dplyr::select(site_info, -"protein_Id"), by = "site") |>
-    dplyr::rename(diff.site = "diff", FDR.site = "FDR", statistic.site = "statistic") |>
+    dplyr::rename(diff.site = "estimate", FDR.site = "FDR", statistic.site = "statistic") |>
     dplyr::left_join(corrected$n_protein_imputed, by = "site")
   # An empty result would leave every downstream report empty but succeeding.
   stopifnot("no site-contrast pair could be estimated" = nrow(results) > 0)

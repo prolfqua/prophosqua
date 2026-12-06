@@ -237,7 +237,7 @@ These metrics provide an overview of the depth and breadth of your proteomic ana
 - **PSMs**: Total peptide-spectrum matches
 
 ```{r identSummaryTable}
-knitr::kable(lfqdata$hierarchy_counts(), caption = "Table: Nr of proteins, peptides, peptidoforms, precursors, spectrum peptide matches overall.")
+knitr::kable(lfqdata$get_summariser()$hierarchy_counts(), caption = "Table: Nr of proteins, peptides, peptidoforms, precursors, spectrum peptide matches overall.")
 
 ```
 
@@ -248,7 +248,7 @@ The ratio between these levels can indicate data quality:
 - **Peptides/Proteins ratio**: Reflects proteolytic efficiency and peptide diversity
 
 ```{r identSummaryPlot, fig.height=10, fig.cap="Figure: Number of proteins, peptides, peptidoforms, ions and precursor per channel."}
-st <- lfqdata$get_Summariser()
+st <- lfqdata$get_summariser()
 st$plot_hierarchy_counts_sample()
 ```
 
@@ -438,7 +438,7 @@ totalPerChannel |> ggplot2::ggplot(ggplot2::aes(x = sampleName, y = relative_abu
 Normalization to the first channel (`r reference_sample`) helps identify systematic biases. Values should typically be within 0.5-2.0 fold of the reference.
 
 ```{r densityQuant, fig.cap="Density of abundance values per channel."}
-pl <- lfqdata$get_Plotter()
+pl <- lfqdata$get_plotter()
 pl$intensity_distribution_density()
 ```
 

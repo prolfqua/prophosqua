@@ -37,7 +37,7 @@ test_that("the DEA pair reader rejects swapped experiment roles", {
 
 test_that("the DEA pair reader rejects missing hierarchy roles", {
   readers <- paired_readers()
-  readers$site$subject_id <- "protein_Id"
+  readers$site$feature_id <- "protein_Id"
 
   # Keyed by protein alone, the site results join their annotation many to
   # many before the role check stops the pairing.

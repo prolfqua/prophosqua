@@ -1,3 +1,7 @@
+# prophosqua 0.3.1
+
+- Requires prolfqua >= 1.11.0 and prolfquapp >= 2.12.0, which name the effect size `estimate` and the feature keys `feature_id`. The PTM tables keep their names (`diff.site`, `diff.protein`, `diff_diff`); columns passed through from the DEA results follow prolfqua's new names (`model_name`, `avg_abundance`).
+
 # prophosqua 0.3.0
 
 - Requires prolfqua >= 1.10.0: the CorrectFirst fit uses `build_contrast_analysis(method = "lm_impute")` and the CorrectFirst PCA in the PTM statistics report uses `get_Aggregator("limpa")`, as prolfqua no longer exports the classes.

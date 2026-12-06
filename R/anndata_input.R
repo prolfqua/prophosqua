@@ -28,7 +28,7 @@
   configuration$set_response("normalized_abundance")
   list(
     sample_key = metadata$sample_key,
-    feature_keys = reader$subject_id,
+    feature_keys = reader$feature_id,
     formula = reader$formula,
     contrasts = reader$contrast_definitions,
     configuration = configuration,
@@ -37,8 +37,15 @@
     normalized_abundances = .dea_abundances(reader$lfq_transformed),
     imputed_abundances = if (!is.null(reader$lfq_imputed)) .dea_abundances(reader$lfq_imputed),
     imputation = reader$imputation,
-    differential_results = dplyr::left_join(reader$contrast_table, reader$annotation, by = reader$subject_id)
+    differential_results = .dea_differential_results(reader)
   )
+}
+
+# The contrasts with their feature annotation. prolfqua names the effect size
+# `estimate`; the PTM tables keep `diff` (`diff.site`, `diff.protein`, `diff_diff`).
+.dea_differential_results <- function(reader) {
+  results <- dplyr::rename(reader$contrast_table, diff = "estimate")
+  dplyr::left_join(results, reader$annotation, by = reader$feature_id)
 }
 
 # The DEA keeps contaminants and flags them in its annotation's CON column.
