@@ -210,9 +210,7 @@ config$set_response("abundance")
 psm$experiment <- "QC"
 psm$psmcharge <- psm$Charge
 
-adata <- prolfqua::setup_analysis(psm, config)
-
-lfqdata <- prolfqua::LFQData$new(adata, config)
+lfqdata <- prolfqua::build_lfqdata(psm, config)
 
 allmods <- lfqdata$data_long() |> dplyr::select(mod_peptide_Id, Spectrum) |> dplyr::distinct()
 allmods <- allmods |> dplyr::group_by(mod_peptide_Id) |> dplyr::summarize(n = dplyr::n()) |> dplyr::ungroup()

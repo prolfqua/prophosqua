@@ -1,3 +1,7 @@
+# prophosqua 0.3.2
+
+- Requires prolfqua >= 1.12.0 and prolfquapp >= 2.13.0; prolfqua's `LFQData` is functional: the correct-first data join, the `ptm_usage` response and the example DEA data are built with `with_data()`, `with_config()` and `build_lfqdata()`.
+
 # prophosqua 0.3.1
 
 - Requires prolfqua >= 1.11.0 and prolfquapp >= 2.12.0, which name the effect size `estimate` and the feature keys `feature_id`. The PTM tables keep their names (`diff.site`, `diff.protein`, `diff_diff`); columns passed through from the DEA results follow prolfqua's new names (`model_name`, `avg_abundance`).

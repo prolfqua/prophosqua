@@ -43,7 +43,7 @@
   long$qValue <- 0
   long$nr_children <- 1L
   config <- .example_dea_config(hierarchy)
-  lfqdata <- prolfqua::LFQData$new(suppressMessages(prolfqua::setup_analysis(long, config)), config)
+  lfqdata <- suppressMessages(prolfqua::build_lfqdata(long, config))
   row_annot$nrPeptides <- 1L
   annotation <- prolfquapp::ProteinAnnotation$new(lfqdata, row_annot = row_annot, description = "description")
   dea_config <- prolfquapp::make_DEA_config_R6(PATH = tempfile("prophosqua-example-dea-"), model = "lm_impute")

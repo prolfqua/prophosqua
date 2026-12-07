@@ -189,31 +189,31 @@ compute_cf_dea <- function(phospho_dea_dir, protein_dea_dir, remove_contaminants
   ptm_data <- prolfqua::LFQData$new(site_data, pair$site$configuration$clone(deep = TRUE))
   n_site_measurements <- nrow(ptm_data$data_long())
   sample_join <- stats::setNames(protein_sample_col, site_sample_col)
-  ptm_data$set_data(dplyr::inner_join(
+  ptm_data <- ptm_data$with_data(dplyr::inner_join(
     ptm_data$data_long(),
     tot_d,
     by = c(sample_join, protein_Id = "protein_Id"),
-    suffix = c(".site", ".total")
+    suffix = c("", ".total")
   ))
   # Adding back the sample's median protein abundance keeps the corrected value
   # on the log2 intensity scale, and corrects each site by how far its protein
   # lies from that sample's median: a sample-wide offset between the separately
   # normalised proteome and site data does not enter the correction.
-  ptm_data$set_data(
+  ptm_data <- ptm_data$with_data(
     ptm_data$data_long() |>
       dplyr::left_join(protein_sample_median, by = sample_join) |>
       dplyr::mutate(
-        ptm_usage = .data$normalized_abundance.site - .data$normalized_abundance.total + .data$protein_median
+        ptm_usage = .data$normalized_abundance - .data$normalized_abundance.total + .data$protein_median
       ) |>
       dplyr::select(-"protein_median")
   )
   n_merged_measurements <- nrow(ptm_data$data_long())
   # A site and its protein can each be measured, yet never in the same sample;
   # such a site has no corrected value, and imputation would invent one.
-  ptm_data$set_data(
+  ptm_data <- ptm_data$with_data(
     dplyr::filter(ptm_data$data_long(), any(!is.na(.data$ptm_usage)), .by = dplyr::all_of(ptm_data$feature_id()))
   )
-  ptm_data$get_config()$set_response("ptm_usage")
+  ptm_data <- ptm_data$with_config("work_intensity", c(ptm_data$get_config()$work_intensity, "ptm_usage"))
   c(
     list(ptm_data = ptm_data),
     .cf_wide(ptm_data),
