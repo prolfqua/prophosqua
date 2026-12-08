@@ -18,3 +18,8 @@ Workbook path, invisibly.
 Run only after reports have finished. No computation or report consumes the
 workbook produced here. The final H5MU retains the complete enrichment JSON.
 }
+\details{
+The DPA, DPU and CF sheets hold every site-contrast row, including the site
+estimates refitted at the limit of detection, which `estimate_type.site`
+marks as `lod_imputed`. The enrichments rank the observed estimates only.
+}

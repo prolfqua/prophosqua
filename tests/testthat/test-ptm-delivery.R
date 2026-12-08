@@ -15,11 +15,11 @@ test_that("single-workbook statistics use the MuData tables", {
     names(tables),
     c(names(statistics$get_tables()), "estimate_counts", "CF_intensities", "CF_sample_annotation")
   )
-  expect_equal(tables[names(statistics$get_tables())], statistics$get_tables())
+  expect_equal(tables[names(statistics$get_tables())], statistics$get_tables("all"))
   expect_equal(statistics$get_dpa_dpu(), before)
 })
 
-test_that("tables keep observed site estimates unless all are asked for, and count both", {
+test_that("tables keep observed site estimates unless all are asked for, the workbook all, and count both", {
   paths <- anndata_pair_fixture()
   inputs <- DEA_enriched_total$new(anndataR::read_h5ad(paths$site), anndataR::read_h5ad(paths$protein))
   computed <- suppressWarnings(PTM_statistics$new(inputs))
@@ -36,10 +36,12 @@ test_that("tables keep observed site estimates unless all are asked for, and cou
 
   observed <- statistics$get_tables()
   all <- statistics$get_tables("all")
+  workbook <- .ptm_workbook_tables(PTM_results$new(statistics))
   for (analysis in c("DPA", "DPU", "CF")) {
     expect_true(all(observed[[analysis]]$estimate_type.site == "observed"))
     expect_true(any(all[[analysis]]$estimate_type.site == "lod_imputed"))
     expect_false(imputed_site %in% observed[[analysis]]$site)
+    expect_equal(workbook[[analysis]], all[[analysis]])
   }
 
   expect_setequal(all$CF$site, cf$variants$correct_first_protein_imputed$results$site)

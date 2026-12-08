@@ -24,8 +24,9 @@
 
 #' Keep the rows whose site estimate is observed
 #'
-#' Every analysis is computed from all `lm_impute` models, but reports, counts
-#' and enrichments use only the rows whose site-level estimate is not imputed.
+#' Every analysis is computed from all `lm_impute` models, but the enrichments
+#' rank only the rows whose site-level estimate is not imputed. The delivery
+#' workbook keeps every row.
 #' @param data PTM result table.
 #' @param column Column holding the site estimate type.
 #' @return `data` without its `lod_imputed` site estimates.

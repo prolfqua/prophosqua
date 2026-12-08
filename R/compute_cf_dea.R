@@ -252,9 +252,7 @@ compute_cf_dea <- function(phospho_dea_dir, protein_dea_dir, remove_contaminants
     ptm_data,
     modelstr,
     contrasts,
-    method = "lm_impute",
-    lod = lod,
-    weights = NULL
+    method = list(name = "lm_impute", lod = lod, weights = NULL)
   )
   ctr_df <- facade$get_contrasts()
   # DPA, DPU and CF are read interchangeably downstream, so all three name the

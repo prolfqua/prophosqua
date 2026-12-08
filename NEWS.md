@@ -1,3 +1,8 @@
+# prophosqua 0.3.3
+
+- Requires prolfqua >= 1.13.0, whose `build_contrast_analysis()` takes the method parameters in a named list; the CorrectFirst fit passes its `lod` and `weights` that way. Results are unchanged.
+- The DPA, DPU and CF sheets of `PTM_results.xlsx` (`export_ptm_h5mu()`) hold every site-contrast row, including the site estimates refitted at the limit of detection, marked `lod_imputed` in `estimate_type.site`. Before, the workbook dropped them, often most of the sites (o43683 succinylation: 5,946 of 17,696 sites delivered in DPA). The enrichments still rank observed estimates only, and `get_tables()` still defaults to `"observed"`.
+
 # prophosqua 0.3.2
 
 - Requires prolfqua >= 1.12.0 and prolfquapp >= 2.13.0; prolfqua's `LFQData` is functional: the correct-first data join, the `ptm_usage` response and the example DEA data are built with `with_data()`, `with_config()` and `build_lfqdata()`.

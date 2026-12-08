@@ -15,8 +15,9 @@ observed_site_estimates(data, column = "estimate_type.site")
 `data` without its `lod_imputed` site estimates.
 }
 \description{
-Every analysis is computed from all `lm_impute` models, but reports, counts
-and enrichments use only the rows whose site-level estimate is not imputed.
+Every analysis is computed from all `lm_impute` models, but the enrichments
+rank only the rows whose site-level estimate is not imputed. The delivery
+workbook keeps every row.
 }
 \examples{
 data <- data.frame(site = c("a", "b"), estimate_type.site = c("observed", "lod_imputed"))
