@@ -417,7 +417,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/assemble_ptm_results.html">Reference</a></li><li class="breadcrumb-item"><a href="../man/observed_site_estimates.html">observed_site_estimates</a></li></ol></nav></header><section id="keep-the-rows-whose-site-estimate-is-observed" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="keep-the-rows-whose-site-estimate-is-observed">Keep the rows whose site estimate is observed</h2>
 <section id="description" class="level3"><h3 class="anchored" data-anchor-id="description">Description</h3>
-<p>Every analysis is computed from all ‘lm_impute’ models, but reports, counts and enrichments use only the rows whose site-level estimate is not imputed.</p>
+<p>Every analysis is computed from all ‘lm_impute’ models, but the enrichments rank only the rows whose site-level estimate is not imputed. The delivery workbook keeps every row.</p>
 </section><section id="usage" class="level3"><h3 class="anchored" data-anchor-id="usage">Usage</h3>
 <pre><code class="language-R">observed_site_estimates(data, column = "estimate_type.site")
 </code></pre>

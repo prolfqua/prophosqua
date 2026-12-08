@@ -403,6 +403,13 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="prophosqua-0.3.3" class="level1">
+<h1>prophosqua 0.3.3</h1>
+<ul>
+<li>Requires prolfqua &gt;= 1.13.0, whose <code>build_contrast_analysis()</code> takes the method parameters in a named list; the CorrectFirst fit passes its <code>lod</code> and <code>weights</code> that way. Results are unchanged.</li>
+<li>The DPA, DPU and CF sheets of <code>PTM_results.xlsx</code> (<code>export_ptm_h5mu()</code>) hold every site-contrast row, including the site estimates refitted at the limit of detection, marked <code>lod_imputed</code> in <code>estimate_type.site</code>. Before, the workbook dropped them, often most of the sites (o43683 succinylation: 5,946 of 17,696 sites delivered in DPA). The enrichments still rank observed estimates only, and <code>get_tables()</code> still defaults to <code>"observed"</code>.</li>
+</ul>
+</section>
 <section id="prophosqua-0.3.2" class="level1">
 <h1>prophosqua 0.3.2</h1>
 <ul>
