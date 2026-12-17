@@ -41,7 +41,6 @@ importFrom(dplyr,
   group_by,
   mutate,
   pull,
-  slice_min,
   summarize
 )
 importFrom(ggplot2,

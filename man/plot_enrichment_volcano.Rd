@@ -26,7 +26,7 @@ plot_enrichment_volcano(
 
 \item{label_fdr_threshold}{FDR threshold for labeling points (default: 0.05)}
 
-\item{n_labels}{Number of top labels per contrast (default: 5)}
+\item{n_labels}{Number of top labels per contrast, ranked by FDR, ties by |NES| (default: 5)}
 
 \item{title}{Plot title}
 

@@ -1,3 +1,7 @@
+# prophosqua 0.3.4
+
+- The heatmap and the volcano labels of the enrichment report rank terms by FDR and break ties by the absolute NES, as the dot plot does. Kinase GSEA and MEA often give many kinases the same lowest FDR (o43774: 60 to 128); the heatmap then showed the alphabetically first ones, so it disagreed with the dot plot, and the volcano tried to label all of them instead of five. Enrichment results are unchanged.
+
 # prophosqua 0.3.3
 
 - Requires prolfqua >= 1.13.0, whose `build_contrast_analysis()` takes the method parameters in a named list; the CorrectFirst fit passes its `lod` and `weights` that way. Results are unchanged.

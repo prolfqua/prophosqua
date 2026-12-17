@@ -3,7 +3,7 @@
 #' Plots shared by the PTM-SEA, Kinase GSEA and MEA sections of the enrichment
 #' report.
 #'
-#' @importFrom dplyr mutate filter arrange group_by summarize case_when pull slice_min
+#' @importFrom dplyr mutate filter arrange group_by summarize case_when pull
 #' @importFrom ggplot2 ggplot aes geom_point geom_tile geom_text geom_vline
 #'   geom_hline scale_color_gradient2 scale_fill_gradient2
 #'   scale_alpha_manual scale_color_manual facet_wrap theme_bw theme_minimal
@@ -36,7 +36,7 @@ prepare_enrichment_data <- function(data, fdr_col = "FDR", fdr_threshold = 0.1) 
 #' @param fdr_col Name of FDR column (default: "FDR")
 #' @param fdr_threshold FDR threshold for significance line (default: 0.1)
 #' @param label_fdr_threshold FDR threshold for labeling points (default: 0.05)
-#' @param n_labels Number of top labels per contrast (default: 5)
+#' @param n_labels Number of top labels per contrast, ranked by FDR, ties by |NES| (default: 5)
 #' @param title Plot title
 #' @param subtitle Plot subtitle
 #' @return ggplot object
@@ -66,7 +66,8 @@ plot_enrichment_volcano <- function(
   label_data <- volcano_data |>
     dplyr::filter(.data[[fdr_col]] < label_fdr_threshold) |>
     dplyr::group_by(.data$contrast) |>
-    dplyr::slice_min(.data[[fdr_col]], n = n_labels) |>
+    dplyr::arrange(.data[[fdr_col]], dplyr::desc(abs(.data$NES)), .by_group = TRUE) |>
+    dplyr::slice_head(n = n_labels) |>
     dplyr::ungroup() |>
     dplyr::mutate(label_hjust = ifelse(.data$NES < 0, 1.1, -0.1))
 
@@ -104,7 +105,7 @@ plot_enrichment_volcano <- function(
 #' @param item_col Name of item column (default: "ID")
 #' @param fdr_col Name of FDR column (default: "p.adjust")
 #' @param fdr_filter FDR threshold for selecting top items (default: 0.15)
-#' @param n_top Number of top items to show (default: 25)
+#' @param n_top Number of top items to show, ranked by FDR, ties by |NES| (default: 25)
 #' @param item_label_col Optional column for shorter labels (default: NULL, uses item_col)
 #' @param title Plot title
 #' @param subtitle Plot subtitle
@@ -130,9 +131,8 @@ plot_enrichment_heatmap <- function(
 ) {
   top_items <- data |>
     dplyr::filter(.data[[fdr_col]] < fdr_filter) |>
-    dplyr::group_by(.data[[item_col]]) |>
-    dplyr::summarize(min_padj = min(.data[[fdr_col]]), .groups = "drop") |>
-    dplyr::arrange(.data$min_padj) |>
+    dplyr::arrange(.data[[fdr_col]], dplyr::desc(abs(.data$NES))) |>
+    dplyr::distinct(.data[[item_col]]) |>
     utils::head(n_top) |>
     dplyr::pull(.data[[item_col]])
   if (is.null(item_label_col)) {

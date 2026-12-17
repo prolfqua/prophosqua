@@ -45,6 +45,24 @@ test_that("plot_enrichment_heatmap returns ggplot", {
   expect_s3_class(p, "ggplot")
 })
 
+tied_kinases <- data.frame(
+  kinase = c("A", "B", "C", "D"),
+  NES = c(1.2, -2.0, 2.2, 1.5),
+  FDR = 1e-10,
+  contrast = "X"
+)
+
+test_that("plot_enrichment_volcano labels the largest |NES| among tied FDRs", {
+  p <- plot_enrichment_volcano(tied_kinases, n_labels = 2)
+  is_text <- vapply(p$layers, function(layer) inherits(layer$geom, "GeomText"), logical(1))
+  expect_setequal(p$layers[[which(is_text)]]$data$kinase, c("B", "C"))
+})
+
+test_that("plot_enrichment_heatmap shows the largest |NES| among tied FDRs", {
+  p <- plot_enrichment_heatmap(tied_kinases, item_col = "kinase", fdr_col = "FDR", n_top = 2)
+  expect_setequal(p$data$kinase, c("B", "C"))
+})
+
 test_that("extract_gsea_results handles empty results gracefully", {
   result <- extract_gsea_results(setNames(list(), character(0)))
   expect_equal(nrow(result), 0)

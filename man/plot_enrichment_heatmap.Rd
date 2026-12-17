@@ -24,7 +24,7 @@ plot_enrichment_heatmap(
 
 \item{fdr_filter}{FDR threshold for selecting top items (default: 0.15)}
 
-\item{n_top}{Number of top items to show (default: 25)}
+\item{n_top}{Number of top items to show, ranked by FDR, ties by |NES| (default: 25)}
 
 \item{item_label_col}{Optional column for shorter labels (default: NULL, uses item_col)}
 
